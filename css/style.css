@@ -992,9 +992,9 @@ p:last-child {
    links und rechts ein halbes, unscharfes Vorschaubild. Endlos, nur per Klick,
    kein Effekt beim Darüberfahren mit der Maus. */
 .complaint-carousel {
-  --sw: 272px;   /* Breite Hauptbild */
-  --sh: 160px;   /* Höhe Hauptbild */
-  --gap: 16px;
+  --sw: 480px;   /* Breite Hauptbild (Zeile 107: größer, ca. so breit wie Physiotherapie) */
+  --sh: 282px;   /* Höhe Hauptbild, gleiches Format wie die Bilder auf der Startseite */
+  --gap: 18px;
   position: relative;
   max-width: calc(2 * var(--sw) + 2 * var(--gap));
   height: var(--sh);
@@ -1039,6 +1039,18 @@ p:last-child {
 }
 .complaint-card.is-prev  { left: calc(50% - var(--sw) - var(--gap)); }
 .complaint-card.is-next  { left: calc(50% + var(--sw) + var(--gap)); }
+/* Die halben Vorschaubilder laufen nach außen weich aus statt hart abgeschnitten */
+.complaint-card.is-prev {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 55%);
+}
+.complaint-card.is-next {
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 55%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 55%);
+}
+.complaint-carousel .complaint-card.is-current span {
+  font-size: 0.95rem;
+}
 .complaint-card.is-before { left: calc(50% - 2 * (var(--sw) + var(--gap))); }
 .complaint-card.is-after  { left: calc(50% + 2 * (var(--sw) + var(--gap))); }
 .complaint-card.is-prev span,

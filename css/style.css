@@ -649,6 +649,33 @@ p:last-child {
 .hero .hero__welcome--hand .accent {
   letter-spacing: 0;
 }
+/* Foto blass im oberen Teil hinter "Herzlich Willkommen" (Liste Zeile 106),
+   läuft nach unten weich aus. Gleiches Foto wie im Karussell bei
+   "Schwangerschaftsbeschwerden & Rückbildung nach der Geburt". */
+.hero__bild {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 440px;
+  background: url("../images/0006.jpg") center 30% / cover no-repeat;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  pointer-events: none;
+}
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+body.high-contrast .hero__bild {
+  display: none;
+}
+@media (max-width: 768px) {
+  .hero__bild {
+    height: 300px;
+  }
+}
 /* Linke Spalte oben ausrichten statt mittig: Überschrift steht weiter oben */
 .hero__main {
   align-self: start;

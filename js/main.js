@@ -234,4 +234,29 @@ document.addEventListener('DOMContentLoaded', () => {
     render();
   });
 
+  // ── 11. Kleine Foto-Galerie in einer Karte (praxis.html: Behandlungsräume) ──
+  document.querySelectorAll('.mini-slider').forEach((slider) => {
+    const imgs = Array.from(slider.querySelectorAll('img'));
+    if (imgs.length < 2) return;
+    let current = Math.max(0, imgs.findIndex((img) => img.classList.contains('is-active')));
+    const show = (n) => {
+      current = (n + imgs.length) % imgs.length;
+      imgs.forEach((img, i) => {
+        img.classList.toggle('is-active', i === current);
+        img.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+      });
+    };
+    slider.querySelector('.mini-slider__btn--prev')?.addEventListener('click', () => show(current - 1));
+    slider.querySelector('.mini-slider__btn--next')?.addEventListener('click', () => show(current + 1));
+    let startX = null;
+    slider.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+    show(current);
+  });
+
 });

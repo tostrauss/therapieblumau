@@ -2104,6 +2104,45 @@ details[open] .therapy-accordion__arrow {
   object-fit: cover;
   display: block;
 }
+/* Mehrere Fotos in einer Karte, mit Pfeilen zum Weiterklicken (Praxis: Behandlungsräume) */
+.mini-slider {
+  position: relative;
+}
+.mini-slider img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.mini-slider img.is-active {
+  opacity: 1;
+}
+.mini-slider__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #f28505;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mini-slider__btn--prev { left: 8px; }
+.mini-slider__btn--next { right: 8px; }
+.mini-slider__btn:focus-visible {
+  outline: 3px solid #f28505;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-slider img { transition: none; }
+}
 .room-card__photo-inner {
   display: flex;
   flex-direction: column;

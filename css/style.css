@@ -672,6 +672,17 @@ p:last-child {
   -webkit-mask-image: radial-gradient(ellipse 58% 55% at 50% 42%, #000 45%, transparent 100%);
   mask-image: radial-gradient(ellipse 58% 55% at 50% 42%, #000 45%, transparent 100%);
   pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+/* Zum Vergleichen fürs Team: Maus über die Überschrift -> Bild blendet aus,
+   die Seite sieht aus wie vorher ohne Bild (Frage in "Fragen ans Team"). */
+.hero__main:has(.hero__welcome:hover) .hero__bild {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__bild {
+    transition: none;
+  }
 }
 .hero__main h1,
 .hero__main p {

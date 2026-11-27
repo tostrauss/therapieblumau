@@ -1457,20 +1457,30 @@ body.high-contrast .hero__main p {
 .site-footer a:hover {
   color: #f28505;
 }
+/* Logo links, Navigation in der Mitte, Kontakt ganz rechts (bündig mit „Sitemap“) */
 .site-footer__grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: auto auto auto;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
   margin-bottom: 0.8rem;
   align-items: start;
 }
-/* Navigation in 2 Spalten (je 4 Links, von oben nach unten), damit die Fußzeile niedriger ist */
+/* Adresse nicht umbrechen */
+.site-footer__grid > div:last-child li {
+  white-space: nowrap;
+}
+/* Navigation in 2 Zeilen zu je 4 Links, damit die Fußzeile niedriger ist */
 .site-footer nav ul {
   display: grid;
-  grid-template-rows: repeat(4, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
-  column-gap: 2.2rem;
+  grid-template-columns: repeat(4, max-content);
+  column-gap: 1.6rem;
+}
+/* Schmale Handys: Navigation in 2 Spalten, sonst ist sie breiter als der Bildschirm */
+@media (max-width: 480px) {
+  .site-footer nav ul {
+    grid-template-columns: repeat(2, max-content);
+  }
 }
 /* Logo in der Fußzeile: größer, auf weißem Kreis (Originalfarben gut sichtbar
    auf dem dunklen Hintergrund), Text rechts daneben – Zeile 115 */

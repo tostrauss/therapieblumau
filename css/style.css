@@ -1472,19 +1472,23 @@ body.high-contrast .hero__main p {
   grid-auto-columns: max-content;
   column-gap: 2.2rem;
 }
+/* Logo in der Fußzeile: größer, auf weißem Kreis (Originalfarben gut sichtbar
+   auf dem dunklen Hintergrund), Text rechts daneben – Zeile 115 */
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
 .site-footer__brand .logo__icon {
-  width: 32px;
-  height: 32px;
-  background: transparent;
-  color: #ffffff;
-  display: inline-flex;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 8px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 5px;
-  font-family: "Arial", Helvetica, sans-serif;
-  font-weight: 900;
-  font-size: 1rem;
-  margin-bottom: 0.4rem;
 }
 .site-footer__brand p {
   font-size: 0.8rem;

@@ -649,31 +649,35 @@ p:last-child {
 .hero .hero__welcome--hand .accent {
   letter-spacing: 0;
 }
-/* Foto blass im oberen Teil hinter "Herzlich Willkommen" (Liste Zeile 106),
-   läuft nach unten weich aus. Gleiches Foto wie im Karussell bei
-   "Schwangerschaftsbeschwerden & Rückbildung nach der Geburt". */
+/* Foto blass hinter "Herzlich Willkommen" (Liste Zeile 106). Gleiches Foto wie
+   im Karussell bei "Schwangerschaftsbeschwerden & Rückbildung nach der Geburt".
+   Das ganze Bild ist zu sehen (Seitenverhältnis 3:2, nicht abgeschnitten),
+   damit man die Behandlung erkennt; die Ränder laufen weich aus. */
+.hero__main {
+  position: relative;
+  isolation: isolate;
+}
 .hero__bild {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 440px;
-  background: url("../images/0006.jpg") center 30% / cover no-repeat;
-  opacity: 0.22;
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  top: -1.5rem;
+  left: -3rem;
+  right: -3rem;
+  aspect-ratio: 3 / 2;
+  z-index: -1;
+  background: url("../images/0006.jpg") center / cover no-repeat;
+  opacity: 0.3;
+  -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 55%, transparent 100%);
   pointer-events: none;
-}
-.hero > .container {
-  position: relative;
-  z-index: 1;
 }
 body.high-contrast .hero__bild {
   display: none;
 }
 @media (max-width: 768px) {
   .hero__bild {
-    height: 300px;
+    top: -1rem;
+    left: -1rem;
+    right: -1rem;
   }
 }
 /* Linke Spalte oben ausrichten statt mittig: Überschrift steht weiter oben */

@@ -259,4 +259,19 @@ document.addEventListener('DOMContentLoaded', () => {
     show(current);
   });
 
+  // ── 12. Schwebender Button "Termin vereinbaren": bleibt über der Fußzeile stehen ──
+  // Sobald die Fußzeile ins Bild kommt, wird der Button um genau so viel nach oben geschoben,
+  // damit er die Links unten (Impressum, Datenschutz …) nicht verdeckt.
+  const floatingCta = document.querySelector('.floating-cta');
+  const siteFooter = document.querySelector('.site-footer');
+  if (floatingCta && siteFooter) {
+    const placeCta = () => {
+      const overlap = window.innerHeight - siteFooter.getBoundingClientRect().top;
+      floatingCta.style.setProperty('--cta-lift', overlap > 0 ? `${Math.round(overlap)}px` : '0px');
+    };
+    window.addEventListener('scroll', placeCta, { passive: true });
+    window.addEventListener('resize', placeCta);
+    placeCta();
+  }
+
 });

@@ -2574,4 +2574,51 @@ details[open] .therapy-accordion__arrow {
   }
 }
 
+/* ── Schwebender Button "Termin vereinbaren" (rechts unten, auf allen Seiten außer Kontakt) ── */
+/* --cta-lift wird in js/main.js gesetzt: hebt den Button über die Fußzeile, damit er Impressum & Co. nicht verdeckt */
+.floating-cta {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + var(--cta-lift, 0px));
+  z-index: 900; /* unter Kopfzeile (1000), Handy-Menü (1050) und Profil-Fenster (2000) */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f28505;
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+.floating-cta:hover,
+.floating-cta:focus-visible {
+  background: #b86600;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
+}
+.floating-cta svg {
+  flex-shrink: 0;
+}
+@media (max-width: 768px) {
+  .floating-cta {
+    right: 16px;
+    bottom: calc(16px + var(--cta-lift, 0px));
+    padding: 11px 18px;
+    font-size: 0.9rem;
+  }
+}
+body.high-contrast .floating-cta {
+  background: yellow !important;
+  color: #000 !important;
+  border: 2px solid #000 !important;
+  box-shadow: none !important;
+}
+@media print {
+  .floating-cta { display: none; }
+}
+
 /*# sourceMappingURL=style.css.map */

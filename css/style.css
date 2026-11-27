@@ -1165,12 +1165,6 @@ p:last-child {
   font-size: 0.92rem;
   font-weight: 500;
 }
-.therapy-detail__list li::before {
-  content: "✓";
-  color: #f28505;
-  font-weight: 800;
-  flex-shrink: 0;
-}
 
 .info-box {
   padding: 2rem;

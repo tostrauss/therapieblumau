@@ -585,7 +585,7 @@ p:last-child {
 }
 
 .hero {
-  padding: 3.5rem 0 4.5rem;
+  padding: 2rem 0 4.5rem;
   background: linear-gradient(178deg, #fef3e6 0%, #ffffff 55%, rgba(242, 133, 5, 0.02) 100%);
   position: relative;
   overflow: hidden;
@@ -635,53 +635,32 @@ p:last-child {
   color: #f28505;
   letter-spacing: 1.5px;
 }
-/* Willkommen: schlicht, beim Darüberfahren mit der Maus Überblendung zur Handschrift.
-   Beide Fassungen liegen übereinander, damit beim Wechsel nichts springt. */
-.hero__welcome--wechsel {
-  display: grid;
-  justify-items: center;
+/* Willkommen in Handschrift (Liste Zeile 117: andere Variante, dicker, weiter oben).
+   Zwei Klassen, damit die Handy-Größen weiter unten nicht überschrieben werden. */
+.hero .hero__welcome--hand {
+  font-family: "Merienda", "Segoe Script", cursive;
+  font-weight: 800;
+  font-size: 2.45rem;
+  line-height: 1.2;
   text-transform: none;
   letter-spacing: 0;
   color: #3d3d3d;
 }
-.hero__welcome--wechsel::after {
-  transition: transform 0.4s ease, width 0.4s ease;
-}
-.hero__welcome-text {
-  grid-area: 1 / 1;
-  align-self: center;
-  transition: opacity 0.4s ease;
-}
-.hero__welcome-text .accent {
+.hero .hero__welcome--hand .accent {
   letter-spacing: 0;
 }
-.hero__welcome-text--schlicht {
-  font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
-  font-weight: 700;
+/* Linke Spalte oben ausrichten statt mittig: Überschrift steht weiter oben */
+.hero__main {
+  align-self: start;
 }
-.hero__welcome-text--verspielt {
-  font-family: "Caveat", "Segoe Script", cursive;
-  font-size: 1.2em;
-  font-weight: 700;
-  line-height: 1;
-  opacity: 0;
+@media (max-width: 768px) {
+  .hero .hero__welcome--hand {
+    font-size: 2rem;
+  }
 }
-.hero__welcome-text--verspielt .accent {
-  font-size: 1.15em;
-}
-.hero__welcome--wechsel:hover .hero__welcome-text--schlicht {
-  opacity: 0;
-}
-.hero__welcome--wechsel:hover .hero__welcome-text--verspielt {
-  opacity: 1;
-}
-.hero__welcome--wechsel:hover::after {
-  width: 160px;
-  transform: rotate(-2deg);
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero__welcome-text, .hero__welcome--wechsel::after {
-    transition: none;
+@media (max-width: 480px) {
+  .hero .hero__welcome--hand {
+    font-size: 1.7rem;
   }
 }
 .hero__lead {

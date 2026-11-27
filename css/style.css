@@ -1048,8 +1048,19 @@ p:last-child {
   -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 55%);
   mask-image: linear-gradient(to left, transparent 0%, #000 55%);
 }
+/* Bildtitel so groß und in derselben Schrift wie die Überschrift „Physiotherapie“ (Zeile 107) */
 .complaint-carousel .complaint-card.is-current span {
-  font-size: 0.95rem;
+  font-family: "Arial", Helvetica, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 1rem 1.2rem;
+}
+@media (max-width: 600px) {
+  .complaint-carousel .complaint-card.is-current span {
+    font-size: 0.85rem;
+    padding: 0.6rem 2.6rem 0.7rem 0.8rem;
+  }
 }
 .complaint-card.is-before { left: calc(50% - 2 * (var(--sw) + var(--gap))); }
 .complaint-card.is-after  { left: calc(50% + 2 * (var(--sw) + var(--gap))); }
@@ -1081,7 +1092,7 @@ p:last-child {
 @media (max-width: 600px) {
   .complaint-carousel {
     --sw: 76%;
-    --sh: 150px;
+    --sh: 170px;
     --gap: 10px;
     max-width: 100%;
   }

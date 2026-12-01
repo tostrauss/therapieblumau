@@ -683,6 +683,23 @@ p:last-child {
 .hero .hero__welcome--hand .accent {
   letter-spacing: 0;
 }
+/* Zeile über "Herzlich Willkommen" (Liste: "Wir zeigen uns von einer neuen
+   Seite" – bezieht sich auf die neue Website): orange Handschrift wie die
+   Überschrift, nur kleiner. */
+.hero__neu {
+  font-family: "Merienda", "Segoe Script", cursive;
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  text-align: center;
+  color: #f28505;
+  margin-bottom: 0.7rem;
+}
+@media (max-width: 480px) {
+  .hero__neu {
+    font-size: 1rem;
+  }
+}
 /* Foto blass hinter "Herzlich Willkommen" (Liste Zeile 106). Gleiches Foto wie
    im Karussell bei "Schwangerschaftsbeschwerden & Rückbildung nach der Geburt".
    Das ganze Bild ist zu sehen (Seitenverhältnis 3:2, nicht abgeschnitten),

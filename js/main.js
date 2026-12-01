@@ -274,4 +274,22 @@ document.addEventListener('DOMContentLoaded', () => {
     placeCta();
   }
 
+  // ── 13. Google-Karte erst nach Klick laden (anfahrt.html, Datenschutz) ──
+  // Vorher wird nichts von Google geladen. Erst der Klick auf "Karte anzeigen"
+  // setzt die Karte ein.
+  document.querySelectorAll('.map-consent[data-map-src]').forEach(box => {
+    const btn = box.querySelector('[data-map-load]');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset.mapSrc;
+      frame.title = 'Standort Therapiezentrum Blumau auf Google Maps';
+      frame.setAttribute('allowfullscreen', '');
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      box.replaceChildren(frame);
+      box.classList.add('is-loaded');
+      frame.focus();
+    });
+  });
+
 });

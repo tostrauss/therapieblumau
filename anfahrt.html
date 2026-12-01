@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Anfahrt – Therapiezentrum Blumau / Linz</title>
   <meta name="description" content="Anfahrt zum Therapiezentrum Blumau, Scharitzerstraße 8, 4020 Linz. Mit öffentlichen Verkehrsmitteln, PKW und barrierefrei erreichbar.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -84,13 +81,14 @@
 
           <!-- Map -->
           <div class="reveal reveal-delay-1">
-            <div class="map-wrapper">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2659.0!2d14.2917!3d48.2905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47739786c6d8e4d1%3A0x0!2zU2NoYXJpdHplcnN0cmHDn2UgOCwgNDAyMCBMaW56!5e0!3m2!1sde!2sat!4v1700000000000!5m2!1sde!2sat"
-                width="100%" height="100%" style="border:0; min-height:480px;"
-                allowfullscreen="" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="Standort Therapiezentrum Blumau auf Google Maps"></iframe>
+            <!-- Google-Karte wird erst nach Klick geladen (Datenschutz) -->
+            <div class="map-wrapper map-consent" data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2659.0!2d14.2917!3d48.2905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47739786c6d8e4d1%3A0x0!2zU2NoYXJpdHplcnN0cmHDn2UgOCwgNDAyMCBMaW56!5e0!3m2!1sde!2sat!4v1700000000000!5m2!1sde!2sat">
+              <div class="map-consent__box">
+                <svg class="map-consent__icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <p class="map-consent__title">Karte: Scharitzerstraße 8, 4020 Linz</p>
+                <p>Die Karte kommt von Google Maps. Sie wird erst geladen, wenn Sie auf „Karte anzeigen“ klicken. Dabei werden Daten (z.&nbsp;B. Ihre IP-Adresse) an Google übertragen. Mehr dazu in der <a href="datenschutz.html#google-maps">Datenschutzerklärung</a>.</p>
+                <button type="button" class="btn btn--primary btn--sm" data-map-load>Karte anzeigen</button>
+              </div>
             </div>
             <div class="flex gap-sm mt-3 flex-wrap">
               <a href="https://www.google.com/maps/dir//Scharitzerstra%C3%9Fe+8,+4020+Linz" target="_blank" rel="noopener" class="btn btn--outline btn--sm" style="flex:1;">Route planen</a>
@@ -127,7 +125,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><div class="logo__icon"><img src="images/logo 2011 Manderl rev00.png" alt="" aria-hidden="true"></div><p>Therapiezentrum Blumau / Linz – Physiotherapie & Osteopathie.</p></div><nav aria-label="Footer Navigation"><h4>Navigation</h4><ul><li><a href="index.html">Startseite</a></li><li><a href="therapie.html">Therapie</a></li><li><a href="team.html">Team</a></li><li><a href="praxis.html">Praxis</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="patienteninformation.html">Für Patient:innen</a></li><li><a href="anfahrt.html">Anfahrt</a></li><li><a href="buchen.html">Online Buchen</a></li></ul></nav><div><h4>Kontakt</h4><ul><li>Scharitzerstraße 8, 4020 Linz</li></ul></div></div><div class="site-footer__bottom"><span>© 2026 Therapiezentrum Blumau/Linz</span><div class="site-footer__bottom-links"><a href="impressum.html">Impressum</a><a href="#">Datenschutz</a><a href="#">Sitemap</a></div></div></div></footer>
+  <footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><div class="logo__icon"><img src="images/logo 2011 Manderl rev00.png" alt="" aria-hidden="true"></div><p>Therapiezentrum Blumau / Linz – Physiotherapie & Osteopathie.</p></div><nav aria-label="Footer Navigation"><h4>Navigation</h4><ul><li><a href="index.html">Startseite</a></li><li><a href="therapie.html">Therapie</a></li><li><a href="team.html">Team</a></li><li><a href="praxis.html">Praxis</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="patienteninformation.html">Für Patient:innen</a></li><li><a href="anfahrt.html">Anfahrt</a></li><li><a href="buchen.html">Online Buchen</a></li></ul></nav><div><h4>Kontakt</h4><ul><li>Scharitzerstraße 8, 4020 Linz</li></ul></div></div><div class="site-footer__bottom"><span>© 2026 Therapiezentrum Blumau/Linz</span><div class="site-footer__bottom-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></div></div></footer>
   <a href="kontakt.html" class="floating-cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Termin vereinbaren</a>
   <script src="js/main.js"></script>
 </body>

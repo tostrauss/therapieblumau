@@ -684,16 +684,60 @@ p:last-child {
   letter-spacing: 0;
 }
 /* Zeile über "Herzlich Willkommen" (Liste: "Wir zeigen uns von einer neuen
-   Seite" – bezieht sich auf die neue Website): orange Handschrift wie die
-   Überschrift, nur kleiner. */
+   Seite" – bezieht sich auf die neue Website): gleiche Schrift und Farbe wie
+   "Herzlich Willkommen", etwas kleiner, direkt darüber – liest sich wie ein
+   Teil der Überschrift. */
 .hero__neu {
   font-family: "Merienda", "Segoe Script", cursive;
   font-weight: 800;
-  font-size: 1.35rem;
-  line-height: 1.3;
+  font-size: 1.75rem;
+  line-height: 1.2;
   text-align: center;
-  color: #f28505;
-  margin-bottom: 0.7rem;
+  color: #3d3d3d;
+  margin-bottom: 0.4rem;
+  /* Box nur so breit wie der Text, damit das "Schreiben" genau am ersten
+     Buchstaben beginnt */
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  /* Satz schreibt sich einmal von links nach rechts, sobald die Startanimation
+     (Logo, ca. 1,5 s) weg ist */
+  animation: hero-neu-schreiben 1.6s ease-out 1.5s both;
+}
+@keyframes hero-neu-schreiben {
+  from { clip-path: inset(-12px 100% -12px -12px); }
+  to   { clip-path: inset(-12px -12px -12px -12px); }
+}
+/* Oranger, handgezeichneter Schwung unter "neuen Seite": zieht sich nach dem
+   Schreiben einmal von links nach rechts und bleibt dann stehen */
+.hero__neu-wort {
+  position: relative;
+  white-space: nowrap;
+}
+.hero__neu-wort::after {
+  content: "";
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  bottom: -0.45em;
+  height: 0.55em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M4 15 C 55 5, 130 3, 196 9' fill='none' stroke='%23f28505' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  animation: hero-neu-schwung 0.7s ease-out 3.1s both;
+}
+@keyframes hero-neu-schwung {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__neu,
+  .hero__neu-wort::after {
+    animation: none;
+  }
+}
+@media (max-width: 768px) {
+  .hero__neu {
+    font-size: 1.45rem;
+  }
 }
 @media (max-width: 480px) {
   .hero__neu {

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Seite nicht gefunden – Therapiezentrum Blumau / Linz</title>
+  <script>
+    // Alte Adressen der früheren Website (bis 2026) automatisch zur passenden neuen Seite schicken.
+    // GitHub Pages zeigt diese Seite bei jeder unbekannten Adresse an.
+    // Alle Pfade hier sind absolut (mit "/" vorne), weil diese Seite unter jeder Adresse erscheinen kann.
+    var TZB_ALTE_ADRESSEN = {
+      '/startseite': 'index.html',
+      '/startseite/anmeldung': 'kontakt.html',
+      '/startseite/physiotherapie': 'therapie.html#physiotherapie',
+      '/startseite/osteopathie': 'therapie.html#osteopathie',
+      '/startseite/massage-entspannung': 'therapie.html',
+      '/therapie-1': 'therapie.html',
+      '/therapie-1/physiotherapie': 'therapie.html#physiotherapie',
+      '/therapie-1/osteopathie': 'therapie.html#osteopathie',
+      '/triggerpunkttherapie': 'therapie.html#physiotherapie',
+      '/maitland-konzept': 'therapie.html#physiotherapie',
+      '/skoliosetherapie': 'therapie.html#physiotherapie',
+      '/team': 'team.html',
+      '/team/anmeldung': 'kontakt.html',
+      '/team/physiotherapie': 'team.html',
+      '/team/osteopathie': 'team.html',
+      '/team/massage-entspannung': 'team.html',
+      '/therapie': 'team.html',
+      '/therapie/daniela-brock': 'team.html#modal-daniela',
+      '/therapie/barbara-landlinger': 'team.html#modal-barbara',
+      '/therapie/eva-mostbauer': 'team.html#modal-eva',
+      '/therapie/magdalena-könig': 'team.html#modal-magdalena',
+      '/therapie/moritz-winter': 'team.html#modal-moritz',
+      '/therapie/christiane-reinsprecht': 'team.html#modal-christiane',
+      '/therapie/katharina-mayr': 'team.html',
+      '/therapie/sabine-meznik': 'team.html',
+      '/praxis': 'praxis.html',
+      '/praxis/öffnungszeiten': 'praxis.html#oeffnungszeiten',
+      '/praxis/verrechnung': 'patienteninformation.html#ablauf',
+      '/kontakt': 'kontakt.html',
+      '/kontakt/parkmöglichkeiten': 'anfahrt.html#parkmoeglichkeiten',
+      '/impressum': 'impressum.html',
+      '/aktuelles': 'index.html',
+      '/links': 'index.html',
+      '/jobs': 'index.html',
+      '/podotherapie': 'index.html',
+      '/kooperation-orthomanufaktur': 'index.html'
+    };
+    var TZB_NEUE_SEITEN = ['index', 'therapie', 'team', 'praxis', 'kontakt', 'patienteninformation', 'anfahrt', 'buchen', 'impressum', 'datenschutz'];
+
+    function tzbZiel(pfad) {
+      var p = pfad;
+      try { p = decodeURIComponent(p); } catch (e) { /* Adresse so lassen */ }
+      p = p.toLowerCase().replace(/\/index\.(html?|php)$/, '').replace(/\/+$/, '');
+      if (TZB_ALTE_ADRESSEN[p]) return TZB_ALTE_ADRESSEN[p];
+      // neue Seiten ohne ".html" eingetippt, z. B. /datenschutz
+      var letzter = p.split('/').pop().replace(/\.(html?|php)$/, '');
+      if (TZB_NEUE_SEITEN.indexOf(letzter) !== -1) return letzter + '.html';
+      return null;
+    }
+
+    (function () {
+      var ziel = tzbZiel(window.location.pathname);
+      if (ziel) {
+        document.documentElement.style.visibility = 'hidden';
+        window.location.replace('/' + ziel);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="a11y-bar" role="toolbar" aria-label="Barrierefreiheit-Werkzeuge"><div class="container a11y-bar__inner"><span>Ansicht:</span><div class="a11y-bar__controls"><button onclick="adjustFontSize(-1)" aria-label="Schrift verkleinern">A−</button><button onclick="adjustFontSize(0)" aria-label="Schrift zurücksetzen">A</button><button onclick="adjustFontSize(1)" aria-label="Schrift vergrößern">A+</button><button onclick="toggleContrast()" id="contrastBtn" aria-label="Hohen Kontrast umschalten" aria-pressed="false">Kontrast</button></div></div></div>
+
+  <header class="site-header"><div class="container site-header__inner"><a href="/index.html" class="logo" aria-label="Startseite"><div class="logo__icon"><img src="/images/logo 2011 Manderl rev00.png" alt="" aria-hidden="true"></div><div class="logo__text">Therapiezentrum<br><span>Blumau / Linz</span></div></a><button class="mobile-toggle" aria-label="Menü öffnen" aria-expanded="false"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button><nav class="main-nav" aria-label="Hauptnavigation"><a href="/index.html" class="main-nav__link">Startseite</a><div class="nav-dropdown"><a href="/therapie.html" class="main-nav__link">Therapie <svg class="nav-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a><div class="nav-dropdown__panel" role="menu"><a href="/therapie.html#beschwerdebilder" class="nav-dropdown__item" role="menuitem">Beschwerdebilder</a><a href="/therapie.html#physiotherapie" class="nav-dropdown__item" role="menuitem">Physiotherapie</a><a href="/therapie.html#osteopathie" class="nav-dropdown__item" role="menuitem">Osteopathie</a></div></div><a href="/team.html" class="main-nav__link">Team</a><a href="/praxis.html" class="main-nav__link">Praxis</a><div class="nav-dropdown"><a href="/patienteninformation.html" class="main-nav__link">Info <svg class="nav-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a><div class="nav-dropdown__panel" role="menu"><a href="/patienteninformation.html" class="nav-dropdown__item" role="menuitem">Für Patient:innen</a><a href="/anfahrt.html" class="nav-dropdown__item" role="menuitem">Anfahrt</a></div></div><a href="/kontakt.html" class="main-nav__link">Kontakt</a><a href="/buchen.html" class="nav-cta">Online Buchen</a></nav></div></header>
+
+  <main>
+    <div class="page-header page-header--kompakt">
+      <div class="container">
+        <h1>Diese Seite gibt es nicht mehr</h1>
+      </div>
+    </div>
+
+    <section class="section bg-cream">
+      <div class="container container--narrow">
+        <div class="info-box info-box--white text-center" style="padding: 2rem;">
+          <p class="text-mid">Unsere Website wurde erneuert. Die Seite, die Sie aufgerufen haben, gibt es unter dieser Adresse leider nicht mehr. Hier finden Sie weiter:</p>
+          <div class="flex gap-sm flex-wrap mt-3" style="justify-content: center;">
+            <a href="/index.html" class="btn btn--primary btn--sm">Startseite</a>
+            <a href="/therapie.html" class="btn btn--outline btn--sm">Therapie</a>
+            <a href="/team.html" class="btn btn--outline btn--sm">Team</a>
+            <a href="/kontakt.html" class="btn btn--outline btn--sm">Kontakt</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><div class="logo__icon"><img src="/images/logo 2011 Manderl rev00.png" alt="" aria-hidden="true"></div><p>Therapiezentrum Blumau / Linz – Physiotherapie & Osteopathie.</p></div><nav aria-label="Footer Navigation"><h4>Navigation</h4><ul><li><a href="/index.html">Startseite</a></li><li><a href="/therapie.html">Therapie</a></li><li><a href="/team.html">Team</a></li><li><a href="/praxis.html">Praxis</a></li><li><a href="/kontakt.html">Kontakt</a></li><li><a href="/patienteninformation.html">Für Patient:innen</a></li><li><a href="/anfahrt.html">Anfahrt</a></li><li><a href="/buchen.html">Online Buchen</a></li></ul></nav><div><h4>Kontakt</h4><ul><li>Scharitzerstraße 8, 4020 Linz</li></ul></div></div><div class="site-footer__bottom"><span>© 2026 Therapiezentrum Blumau/Linz</span><div class="site-footer__bottom-links"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></div></div></div></footer>
+  <a href="/kontakt.html" class="floating-cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Termin vereinbaren</a>
+  <script src="/js/main.js"></script>
+</body>
+</html>

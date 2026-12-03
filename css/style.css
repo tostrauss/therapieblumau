@@ -864,6 +864,16 @@ body.high-contrast .hero__main p {
     text-align: center;
   }
 }
+/* Adresse im ersten Satz: Link zu Google Maps. Orange und unterstrichen, aber nicht fett,
+   damit der Satz im Blocksatz keine großen Lücken bekommt. */
+.hero__body-text a {
+  color: #f28505;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.hero__body-text a:hover {
+  color: #b86600;
+}
 .hero__phone-hint {
   margin-top: 0.5rem;
   margin-bottom: 1.5rem;
